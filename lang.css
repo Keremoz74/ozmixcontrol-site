@@ -1,0 +1,30 @@
+header>div{gap:clamp(10px,2vw,28px)}
+#languages{position:relative;flex:none;margin-left:auto;padding:0 10px;height:37px;border:1px solid #39465a;border-radius:9px;color:#9ce9fc;background:#131f30;gap:6px;font-size:12px;font-weight:700}
+#languages select{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0}
+#languages:focus-within{outline:2px solid #42dbf8}
+#out{margin-left:0}
+nav button{white-space:nowrap}
+nav{min-width:0;overflow-x:auto}
+.actions,.row.title,.meta,.foot{flex-wrap:wrap}
+html:not([lang=tr]) .hero h1{font-size:clamp(32px,4.3vw,66px)}
+html:not([lang=tr]) .hero p{max-width:52ch}
+html:not([lang=tr]) .story{overflow-wrap:anywhere}
+html:not([lang=tr]) .rail button{white-space:normal;min-width:0;overflow-wrap:anywhere}
+@media(max-width:1250px){header>div{height:auto;flex-wrap:wrap;padding-top:10px;gap:8px}nav{width:100%;order:5;justify-content:space-between;height:44px;gap:18px}}
+@media(max-width:600px){#out{font-size:0;gap:0;width:36px;height:36px}#languages{padding:0 7px}header strong{font-size:16px}nav{gap:15px}#duo .slot{white-space:normal}html:not([lang=tr]) .rail button{font-size:11px}}
+#languages{height:44px;min-width:78px;touch-action:manipulation}
+#language{width:min(440px,94vw);max-height:90dvh;overflow:auto}
+#language .row{margin-bottom:18px}#language h2{margin:0}
+#languageList,.shops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#languageList button{justify-content:flex-start;height:48px;font-size:15px;padding:0 12px}
+#languageList button[aria-pressed=true]{color:#49def9;border-color:currentColor;background:#153849}
+#languageList button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+#stores{max-width:1040px;margin:6vh auto}
+.appIntro,.shops :is(a,.soon){display:flex;align-items:center;gap:20px}
+.appIntro{margin-bottom:32px}.appIntro img{width:84px;border-radius:20px}.appIntro h2{font-size:clamp(24px,3vw,40px);letter-spacing:-1px;margin:0 0 7px}
+.shops{gap:18px}.shops :is(a,.soon){border:1px solid #344861;border-radius:16px;background:linear-gradient(125deg,#162535,#101621);padding:28px;color:white;text-decoration:none;flex-wrap:wrap}
+.shops a:hover,.shops a:focus-visible{border-color:#48d8f4}.shops b{font-size:21px}.shops p{margin-top:6px}.shops span{width:100%;color:#5adefb;border-top:1px solid #ffffff20;padding-top:18px;font-weight:600}
+.shops svg{width:46px;height:46px;stroke:none}
+@media(max-width:710px){.shops{grid-template-columns:1fr;gap:12px}.shops :is(a,.soon){padding:18px}.shops b{font-size:18px}.appIntro img{width:64px}.shops span{padding-top:12px}#stores{margin:26px auto}}
+
+.shops .soon span{color:#f4c478}.shops .soon{background:#101723}
