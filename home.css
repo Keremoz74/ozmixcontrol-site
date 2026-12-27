@@ -25,3 +25,18 @@ header{position:relative;z-index:1}
 .features{background:#090e19dc;margin:0 calc((100% - 100vw)/2);padding-inline:calc((100vw - 100%)/2);backdrop-filter:blur(10px)}
 body{overflow-x:hidden}
 @media(max-width:850px){#home::before{background:linear-gradient(90deg,#060c17dc,#060c1755)}.hero{padding:62px 0 90px;min-height:70svh}.hero p{max-width:42ch}}
+
+/* video window: short promo + user guide in Turkish / English */
+.vsec{display:flex;gap:6px;padding:4px;margin:2px 0 12px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.03)}
+.vsec button{flex:1;height:40px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.vsec [aria-pressed=true]{background:linear-gradient(90deg,#39d7f6,#3be3c1);color:#04131b}
+#vparts:empty{display:none}
+.vparts{display:grid;gap:10px;margin-top:12px}
+.vpart{display:flex;gap:12px;align-items:center;text-align:left;padding:8px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.03);color:inherit;font:inherit;cursor:pointer;height:auto}
+.vpart img{width:116px;aspect-ratio:16/9;object-fit:cover;border-radius:9px;flex:none;background:#000}
+.vpart span{display:flex;flex-direction:column;min-width:0}
+.vpart small{font-size:12px;font-weight:700;letter-spacing:.6px;color:#39d7f6;text-transform:uppercase}
+.vpart b{font-size:16px;line-height:1.3}
+.vpart em{font-style:normal;font-size:13px;opacity:.7;line-height:1.35}
+.vpart[aria-pressed=true]{border-color:#39d7f6;background:rgba(57,215,246,.10)}
+@media (min-width:820px){.vparts{grid-template-columns:repeat(3,1fr)}.vpart{flex-direction:column;align-items:stretch}.vpart img{width:100%}}

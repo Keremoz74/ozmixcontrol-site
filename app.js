@@ -61,18 +61,57 @@ function syncMotion(){
 }
 function toggleMotion(){stopped=!bg.paused;syncMotion()}
 document.addEventListener('visibilitychange',syncMotion)
+const guides={
+ tr:[['Bölüm 1','Başlarken','Bağlanma, mikser ekranı ve monitör mixleri','1:45','videos/OzMix-rehber-1-baslarken'],
+     ['Bölüm 2','Kanal ve ses','EQ, dinamikler, efektler, gain ve metreler','1:47','videos/OzMix-rehber-2-kanal-ve-ses'],
+     ['Bölüm 3','Sahne araçları','Snapshot, setlist, kişisel monitör ve fazlası','1:35','videos/OzMix-rehber-3-sahne-araclari']],
+ en:[['Part 1','Getting started','Connecting, the mixer screen and monitor mixes','1:41','videos/OzMix-guide-1-getting-started'],
+     ['Part 2','Channels and sound','EQ, dynamics, effects, gain and meters','1:38','videos/OzMix-guide-2-channels-and-sound'],
+     ['Part 3','Show tools','Snapshots, setlists, personal monitoring and more','1:32','videos/OzMix-guide-3-show-tools']]
+}
+let videoSection=0,guideLang='tr'
 function movie(){
  bg.pause()
- modal('Tanıtım videoları','<div class="promos">'+promos.map(([label],i)=>'<button onclick="playPromo('+i+')">'+label+'</button>').join('')+'</div><video controls playsinline></video>',true)
+ guideLang=locale==='tr'?'tr':'en'
+ modal('Tanıtım videoları','<div class="vsec" role="tablist"><button role="tab" onclick="showSection(0)">Kısa tanıtım</button><button role="tab" onclick="showSection(1)">Kullanım rehberi</button></div><div id="vbody"></div><video controls playsinline preload="metadata"></video><div id="vparts"></div>',true)
  dlg.onclose=()=>{const player=dlg.querySelector('video');if(player){player.pause();player.removeAttribute('src');player.load()}dlg.onclose=null;syncMotion()}
- playPromo(locale==='tr'?0:1)
+ showSection(videoSection)
+}
+function showSection(n){
+ videoSection=n
+ dlg.querySelectorAll('.vsec button').forEach((b,j)=>{b.setAttribute('aria-pressed',String(n===j));b.setAttribute('aria-selected',String(n===j))})
+ const body=$('vbody'),parts=$('vparts')
+ if(n===0){
+  body.innerHTML='<div class="promos">'+promos.map(([label],i)=>'<button onclick="playPromo('+i+')">'+label+'</button>').join('')+'</div>'
+  parts.innerHTML=''
+  playPromo(locale==='tr'?0:1)
+ }else{
+  body.innerHTML='<div class="promos"><button onclick="showGuide(\'tr\')">Türkçe</button><button onclick="showGuide(\'en\')">English</button></div>'
+  showGuide(guideLang)
+ }
+}
+function showGuide(l){
+ guideLang=l
+ dlg.querySelectorAll('#vbody .promos button').forEach((b,j)=>b.setAttribute('aria-pressed',String(['tr','en'][j]===l)))
+ $('vparts').innerHTML='<div class="vparts">'+guides[l].map(([n,t,d,len,f],i)=>'<button class="vpart" lang="'+l+'" onclick="playGuide('+i+')"><img src="'+f+'.jpg" alt="" loading="lazy"><span><small translate="no">'+n+' · '+len+'</small><b translate="no">'+t+'</b><em translate="no">'+d+'</em></span></button>').join('')+'</div>'
+ playGuide(0,false)
+}
+function playGuide(i,autoplay=true){
+ const player=dlg.querySelector('video')
+ const [n,t,,,f]=guides[guideLang][i]
+ dlg.querySelectorAll('.vpart').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ player.lang=guideLang
+ player.setAttribute('aria-label',n+' · '+t)
+ if(player.getAttribute('src')!==f+'.mp4'){player.src=f+'.mp4';player.poster=f+'.jpg'}
+ if(autoplay)player.play().catch(()=>{})
 }
 function playPromo(i){
  const player=dlg.querySelector('video')
- dlg.querySelectorAll('.promos button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ dlg.querySelectorAll('#vbody .promos button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
  const [label,src,lang]=promos[i]
  player.lang=lang
  player.setAttribute('aria-label',label)
+ player.removeAttribute('poster')
  if(player.getAttribute('src')!==src)player.src=src
  player.play().catch(()=>{})
 }
