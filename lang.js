@@ -115,6 +115,7 @@ Paketi indir|Download pack|Paket laden|Télécharger|Descargar paquete|Scarica p
 Tanıtım videoları|Promo videos|Produktvideos|Vidéos|Vídeos|Video|Видеоролики|紹介動画|介绍视频
 Kısa tanıtım|Short promo|Kurzvorstellung|Présentation courte|Presentación breve|Presentazione breve|Краткий обзор|ショート紹介|简短介绍
 Kullanım rehberi|User guide|Anleitung|Guide d’utilisation|Guía de uso|Guida all’uso|Руководство|使い方ガイド|使用指南
+Huawei telefon · tablet|Huawei phone · tablet|Huawei Smartphone · Tablet|Huawei téléphone · tablette|Huawei teléfono · tableta|Huawei telefono · tablet|Huawei телефон · планшет|Huawei スマホ · タブレット|华为手机 · 平板
 Sessiz demo|Silent demo|Demo ohne Ton|Démo muette|Demo sin sonido|Demo senza audio|Демо без звука|無音デモ|无声演示
 görsel|images|Bilder|images|imágenes|immagini|изобр.|画像|张图片
 kart|cards|Karten|cartes|fichas|schede|карточек|件|项
