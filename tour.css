@@ -123,3 +123,7 @@ header #nav .on{background:#153747;color:#5de7fa}
 /* phone mockup on the left so the send panel (buses) on the right of the tablet stays visible */
 .gear{padding:0 1% 5% 8%}
 #mobile{right:auto;left:1%;box-shadow:0 0 0 3px #253344,12px 8px 26px #0008}
+
+/* Kanal EQ: phone on the right (the EQ graph is on the right of the tablet shot's left half) */
+.gear.phoneRight{padding:0 8% 5% 1%}
+.gear.phoneRight #mobile{left:auto;right:1%;box-shadow:0 0 0 3px #253344,-12px 8px 26px #0008}
