@@ -55,11 +55,14 @@ function motionLabel(){
 }
 bg.onpause=bg.onplaying=motionLabel
 function syncMotion(){
- if(stopped||tab!==4||document.hidden||dlg.open)bg.pause()
+ if(stopped||tab!==4||document.hidden||dlg.open||scrollY>innerHeight*.8)bg.pause()
  else bg.play().catch(motionLabel)
  motionLabel()
 }
 function toggleMotion(){stopped=!bg.paused;syncMotion()}
+// the background only plays while the top of the page is in view (lighter scrolling on phones)
+let heroIn=scrollY<=innerHeight*.8
+addEventListener('scroll',()=>{const now=scrollY<=innerHeight*.8;if(now!==heroIn){heroIn=now;syncMotion()}},{passive:true})
 document.addEventListener('visibilitychange',syncMotion)
 const guides={
  tr:[['Bölüm 1','Başlarken','Bağlanma, mikser ekranı ve monitör mixleri','1:45','videos/OzMix-rehber-1-baslarken'],

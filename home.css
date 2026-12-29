@@ -40,3 +40,7 @@ body{overflow-x:hidden}
 .vpart em{font-style:normal;font-size:13px;opacity:.7;line-height:1.35}
 .vpart[aria-pressed=true]{border-color:#39d7f6;background:rgba(57,215,246,.10)}
 @media (min-width:820px){.vparts{grid-template-columns:repeat(3,1fr)}.vpart{flex-direction:column;align-items:stretch}.vpart img{width:100%}}
+
+/* smoother scrolling on phones: no live blur over the playing background video */
+.features{backdrop-filter:none;-webkit-backdrop-filter:none;background:#090e19f0}
+#backdrop{will-change:auto}
