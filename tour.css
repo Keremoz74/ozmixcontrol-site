@@ -111,3 +111,6 @@ header #nav .on{background:#153747;color:#5de7fa}
 .seriesKeys button{white-space:normal;height:auto;min-height:36px}
 .face h2{font-size:clamp(26px,3vw,45px)}
 .model button{height:auto;min-height:42px}
+
+/* platform line on two rows: Apple / then Windows, Huawei (Google Play later) */
+.platform{align-items:flex-start}.platform .pl{line-height:1.7}.platform i{margin-top:.55em;flex:none}
