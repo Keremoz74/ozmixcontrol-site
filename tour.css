@@ -119,3 +119,7 @@ header #nav .on{background:#153747;color:#5de7fa}
 .tabs{flex-wrap:wrap;row-gap:4px}
 
 .tabs{gap:clamp(8px,1.1vw,20px)}
+
+/* phone mockup on the left so the send panel (buses) on the right of the tablet stays visible */
+.gear{padding:0 1% 5% 8%}
+#mobile{right:auto;left:1%;box-shadow:0 0 0 3px #253344,12px 8px 26px #0008}

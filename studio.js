@@ -12,7 +12,7 @@ function spectrum(seed){
 function brandPick(i){q.value=series.value="";brand.value=brands[i]||'';brand.onchange()}
 function shiftFocus(step){focusIndex=(focusIndex+step+shown.length)%shown.length;renderStudio()}
 let groups=[],activeGroup=0,desk=0,other=4
-const captions=['','Kanal seviyelerini ve ana çıkışı aynı ekranda izle.','Vokalden bas gitara, her kanalın frekans dengesini ayarla.','Sahnede kendi kulaklık miksini oluştur.','Reverb, delay ve kompresör ayarlarını tek panelden yönet.','Sıradaki şarkıyı, tempoyu ve sahne notlarını takip et.','Ölçülen giriş seviyeleriyle önerilen kazanç değerlerini karşılaştır.']
+const captions=['','Kanal seviyelerini ve ana çıkışı aynı ekranda izle.','Vokalden bas gitara, her kanalın frekans dengesini ayarla.','Sahnede kendi kulaklık mixini oluştur.','Reverb, delay ve kompresör ayarlarını tek panelden yönet.','Sıradaki şarkıyı, tempoyu ve sahne notlarını takip et.','Ölçülen giriş seviyeleriyle önerilen kazanç değerlerini karşılaştır.']
 function scene(i){focusIndex=shown.indexOf(groups[i][0]);renderStudio()}
 
 function renderStudio(){
@@ -54,7 +54,7 @@ function familyProfile(m){
  if(i===4)return [s,'Ember+ · TCP 9000','40 kanal, 4 bant EQ, gate ve kompresör','128 snapshot çağırma','Analog giriş eşlemesi 1–'+s.slice(-2)+' olarak varsayılır.']
  if(i===5)return [s+' · '+(s.endsWith('R')?'Rack':'Konsol'),'UCNet · TCP 53000','4 bant EQ, gate, kompresör ve DCA','Sahneler ve projeler gösterilmez','EQ ve dinamik ayarları yüzde olarak gösterilir.']
  const big=['X32','M'].includes(s),model=s==='M'?'M32':s==='MR'?'MR18':s==='XR'?'XR18':s
- return [model,'Otomatik keşif veya IP adresi',big?'Kanal, bus, DCA ve matrix':'Kanal, bus ve monitör gönderimleri',model+' demo modu',big?'Matrix sekmesinden çıkış mikslerini düzenle.':'Monitör miksini ayarlamak için Main LR menüsünden bir bus seç.']
+ return [model,'Otomatik keşif veya IP adresi',big?'Kanal, bus, DCA ve matrix':'Kanal, bus ve monitör gönderimleri',model+' demo modu',big?'Matrix sekmesinden çıkış mixlerini düzenle.':'Monitör mixini ayarlamak için Main LR menüsünden bir bus seç.']
 }
 const labels=['Model ve seri','Bağlantı','Kontroller','OzMix Control','Kullanım notu']
 function chooseDesk(i){desk=i;if(other===i)other=(i+1)%models.length;renderStudio()}

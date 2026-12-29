@@ -13,7 +13,7 @@ const files=[
 const $=id=>document.getElementById(id),icons=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 5h18M3 12h18M3 19h18','M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5','M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5','M10 3a7 7 0 1 0 .01 0M15 15l6 6','M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6','M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4','M5 3v9m0 4v5m7-18v3m0 4v11m7-18v11m0 4v3M2 14h6m1-6h6m1 8h6','M9 4H3v16h6zM15 4h6v16h-6z','M4 4l16 16M20 4 4 20','M4 4h16v16H4zM4 17l6-6 4 4 2-2 4 4M15 8h1']
 const ic=i=>'<svg viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),slug=x=>x.toLowerCase().replaceAll('ı','i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,90)||'ozmix'
 const models=products.map(p=>({b:p.brand,s:p.series,n:p.model,f:p.family,spec:p.spec,u:'Mikser seçimi'}))
-const uses=['Tablet','Telefon','Windows','Mikser seçimi','Simge','Tanıtım','Web'],names=['','Mikser','Kanal EQ','Kişisel miks','FX Rack','Setlist','Gain asistanı']
+const uses=['Tablet','Telefon','Windows','Mikser seçimi','Simge','Tanıtım','Web'],names=['','Mikser','Kanal EQ','Kişisel mix','FX Rack','Setlist','Gain asistanı']
 let data=[4,3,9,2,8,7,6,5,1,0].map(i=>{let src=files[i],k=src.split('_')[1];return {src,n:names[k],b:k==1?'Behringer':'OzMix Control',s:k==1?'X32':'Genel',u:uses[i<5?0:i==9?2:1],ext:src.split('.')[1]}})
 const catalog=products.map(p=>({b:p.brand,s:p.series,n:p.model,u:'Mikser seçimi',src:p.path,ext:p.ext,source:p.source,productId:p.path}))
 function mergeCatalog(items){for(const x of items){const current=catalog.find(c=>c.productId===x.productId);if(current)x.s=current.s}
