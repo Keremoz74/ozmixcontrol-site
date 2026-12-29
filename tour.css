@@ -117,3 +117,5 @@ header #nav .on{background:#153747;color:#5de7fa}
 
 /* more feature tabs: wrap onto two rows when narrow */
 .tabs{flex-wrap:wrap;row-gap:4px}
+
+.tabs{gap:clamp(8px,1.1vw,20px)}
