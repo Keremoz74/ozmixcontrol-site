@@ -114,3 +114,6 @@ header #nav .on{background:#153747;color:#5de7fa}
 
 /* platform line on two rows: Apple / then Windows, Huawei (Google Play later) */
 .platform{align-items:flex-start}.platform .pl{line-height:1.7}.platform i{margin-top:.55em;flex:none}
+
+/* more feature tabs: wrap onto two rows when narrow */
+.tabs{flex-wrap:wrap;row-gap:4px}
