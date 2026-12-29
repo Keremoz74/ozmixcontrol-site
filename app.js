@@ -40,8 +40,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target)&&!menuButton.contains(e.target))menuOpen(false)})
 function go(i){if(location.hash!=='#'+pages[i])history.pushState(null,'','#'+pages[i]);tab=i;reset();window.scrollTo(0,0)}
 const promos=[
- ['Türkçe · 1:00','promo-tr.mp4','tr'],
- ['English · 1:00','promo-en.mp4','en'],
+ ['Türkçe · 1:00','promo-tr.mp4?v=2','tr'],
+ ['English · 1:00','promo-en.mp4?v=2','en'],
  ['Sessiz demo · 0:20','ozmix-control.mp4','tr']
 ]
 const bg=$('backdrop')
@@ -105,7 +105,7 @@ function playGuide(i,autoplay=true){
  dlg.querySelectorAll('.vpart').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
  player.lang=guideLang
  player.setAttribute('aria-label',n+' · '+t)
- if(player.getAttribute('src')!==f+'.mp4'){player.src=f+'.mp4';player.poster=f+'.jpg'}
+ if(player.getAttribute('src')!==f+'.mp4?v=2'){player.src=f+'.mp4?v=2';player.poster=f+'.jpg'}
  if(autoplay)player.play().catch(()=>{})
 }
 function playPromo(i){
