@@ -1,7 +1,8 @@
 const localeNames={tr:'Türkçe',en:'English',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',ru:'Русский',ja:'日本語',zh:'中文'}
 let locale='tr'
 try{let code=localStorage.getItem('oz-language');if(Object.hasOwn(localeNames,code))locale=code}catch{}
-const words=`Hakkında|About|Über uns|À propos|Acerca de|Informazioni|О нас|概要|关于
+const words=`Android telefon · tablet|Android phone · tablet|Android-Smartphone · Tablet|Android téléphone · tablette|Android teléfono · tableta|Android telefono · tablet|Android телефон · планшет|Android スマホ · タブレット|安卓手机 · 平板
+Hakkında|About|Über uns|À propos|Acerca de|Informazioni|О нас|概要|关于
 Gizlilik Politikası|Privacy policy|Datenschutz|Confidentialité|Privacidad|Privacy|Конфиденциальность|プライバシーポリシー|隐私政策
 Kullanım Koşulları|Terms of use|Nutzungsbedingungen|Conditions d’utilisation|Condiciones de uso|Termini di utilizzo|Условия использования|利用規約|使用条款
 Uygulama Gizliliği|App privacy|App-Datenschutz|Confidentialité de l’application|Privacidad de la app|Privacy dell’app|Конфиденциальность приложения|アプリのプライバシー|应用隐私
